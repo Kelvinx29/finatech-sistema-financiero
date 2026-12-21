@@ -1,0 +1,103 @@
+﻿<%@ Master Language="VB" AutoEventWireup="true" CodeFile="Site.master.vb" Inherits="SiteMaster" %>
+
+<!DOCTYPE html>
+
+<html lang="es">
+<head runat="server">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %> - FINATECH</title>
+
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/bundles/modernizr") %>
+    </asp:PlaceHolder>
+    <webopt:bundlereference runat="server" path="~/Content/css" />
+    <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
+    <script src="<%: ResolveUrl("~/Scripts/financiero.js") %>"></script>
+</head>
+<body>
+    <form runat="server">
+        <asp:ScriptManager runat="server">
+            <Scripts>
+                <asp:ScriptReference Name="MsAjaxBundle" />
+                <asp:ScriptReference Name="jquery" />
+                <asp:ScriptReference Name="bootstrap" />
+                <asp:ScriptReference Name="WebForms.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebForms.js" />
+                <asp:ScriptReference Name="WebUIValidation.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebUIValidation.js" />
+                <asp:ScriptReference Name="MenuStandards.js" Assembly="System.Web" Path="~/Scripts/WebForms/MenuStandards.js" />
+                <asp:ScriptReference Name="GridView.js" Assembly="System.Web" Path="~/Scripts/WebForms/GridView.js" />
+                <asp:ScriptReference Name="DetailsView.js" Assembly="System.Web" Path="~/Scripts/WebForms/DetailsView.js" />
+                <asp:ScriptReference Name="TreeView.js" Assembly="System.Web" Path="~/Scripts/WebForms/TreeView.js" />
+                <asp:ScriptReference Name="WebParts.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebParts.js" />
+                <asp:ScriptReference Name="Focus.js" Assembly="System.Web" Path="~/Scripts/WebForms/Focus.js" />
+                <asp:ScriptReference Name="WebFormsBundle" />
+            </Scripts>
+        </asp:ScriptManager>
+
+        <aside class="sidebar" id="sidebar" runat="server">
+            <a class="sidebar-marca" runat="server" href="~/">
+                FINA<strong>TECH</strong>
+                <span>Gestion Financiera</span>
+            </a>
+            <ul class="menu">
+                <li class="menu-seccion">Principal</li>
+                <li>
+                    <asp:HyperLink ID="lnkDashboard" runat="server" NavigateUrl="~/Default.aspx" CssClass="menu-item">Dashboard</asp:HyperLink>
+                </li>
+                <li class="menu-seccion" id="seccionOperacion" runat="server">Operacion</li>
+                <li id="itemClientes" runat="server">
+                    <asp:HyperLink ID="lnkClientes" runat="server" NavigateUrl="~/Clientes.aspx" CssClass="menu-item">Gestion de Clientes</asp:HyperLink>
+                </li>
+                <li id="itemSolicitudes" runat="server">
+                    <asp:HyperLink ID="lnkSolicitudes" runat="server" NavigateUrl="~/Solicitudes.aspx" CssClass="menu-item">Solicitudes</asp:HyperLink>
+                </li>
+                <li id="itemPrestamos" runat="server">
+                    <asp:HyperLink ID="lnkPrestamos" runat="server" NavigateUrl="~/Prestamos.aspx" CssClass="menu-item">Prestamos</asp:HyperLink>
+                </li>
+                <li id="itemSimulador" runat="server">
+                    <asp:HyperLink ID="lnkSimulador" runat="server" NavigateUrl="~/Simulador.aspx" CssClass="menu-item">Simulador de Prestamos</asp:HyperLink>
+                </li>
+                <li id="itemPagos" runat="server">
+                    <asp:HyperLink ID="lnkPagos" runat="server" NavigateUrl="~/Pagos.aspx" CssClass="menu-item">Caja / Pagos</asp:HyperLink>
+                </li>
+                <li id="itemReportes" runat="server">
+                    <asp:HyperLink ID="lnkReportes" runat="server" NavigateUrl="~/Reportes.aspx" CssClass="menu-item">Reportes</asp:HyperLink>
+                </li>
+                <li class="menu-seccion" id="seccionAdministracion" runat="server">Administracion</li>
+                <li id="itemProductos" runat="server">
+                    <asp:HyperLink ID="lnkProductos" runat="server" NavigateUrl="~/Productos.aspx" CssClass="menu-item">Productos Financieros</asp:HyperLink>
+                </li>
+                <li id="itemUsuarios" runat="server">
+                    <asp:HyperLink ID="lnkUsuarios" runat="server" NavigateUrl="~/Usuarios.aspx" CssClass="menu-item">Usuarios</asp:HyperLink>
+                </li>
+            </ul>
+            <div class="sidebar-pie">v1.0 - ASP.NET Web Forms - VB.NET</div>
+        </aside>
+
+        <header class="topbar">
+            <div class="topbar-izquierda">
+                <button type="button" class="btn-menu" onclick="alternarSidebar()" aria-label="Abrir menu">&#9776;</button>
+                <span class="topbar-titulo"><%: Page.Title %></span>
+            </div>
+            <div class="topbar-derecha">
+                <div class="topbar-usuario">
+                    <span class="nombre" id="lblUsuario" runat="server">Invitado</span>
+                    <span class="rol" id="lblRol" runat="server">Sin sesion</span>
+                </div>
+                <div class="avatar" id="lblIniciales" runat="server">?</div>
+                            <asp:LinkButton ID="btnSalir" runat="server" OnClick="btnSalir_Click" CausesValidation="false" CssClass="btn btn-oscuro">Cerrar sesion</asp:LinkButton>
+            </div>
+        </header>
+
+        <main class="contenedor">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server">
+            </asp:ContentPlaceHolder>
+            <footer class="pie-pagina">
+                <span>&copy; <%: DateTime.Now.Year %> - FINATECH - Sistema de Gestion de Empresas Financieras</span>
+                <span>Desarrollado con ASP.NET Web Forms y MySQL</span>
+            </footer>
+        </main>
+    </form>
+</body>
+</html>
