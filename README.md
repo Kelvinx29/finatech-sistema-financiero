@@ -149,8 +149,27 @@ finatech-sistema-financiero/
 
 ## Capturas
 
-> Pendiente: agregar capturas de las pantallas principales en `docs/screenshots/`.
-> El sistema se ejecuta localmente con Visual Studio + MySQL.
+Capturas reales tomadas ejecutando el sistema localmente con IIS Express y MySQL/MariaDB.
+
+| Panel de control | Clientes |
+|---|---|
+| ![Dashboard](docs/screenshots/finatech-dashboard.png) | ![Clientes](docs/screenshots/finatech-clientes.png) |
+
+| Solicitudes | Préstamos |
+|---|---|
+| ![Solicitudes](docs/screenshots/finatech-solicitudes.png) | ![Préstamos](docs/screenshots/finatech-prestamos.png) |
+
+| Pagos | Simulador |
+|---|---|
+| ![Pagos](docs/screenshots/finatech-pagos.png) | ![Simulador](docs/screenshots/finatech-simulador.png) |
+
+| Reportes | Productos |
+|---|---|
+| ![Reportes](docs/screenshots/finatech-reportes.png) | ![Productos](docs/screenshots/finatech-productos.png) |
+
+| Inicio de sesión |
+|---|
+| ![Login](docs/screenshots/finatech-login.png) |
 
 ## Autor
 
